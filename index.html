@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Responsive reset password UI upgrade with live validation, strength meter and password confirmation.">
+<title>Reset Password UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-heading">
+    <span class="episode">EPISODE - 4</span>
+    <h1>RESET PASSWORD UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <nav class="variant-tabs" aria-label="Choose reset password design">
+    <button class="variant-tab active" data-variant="basic" aria-pressed="true">BASIC RESET PASSWORD</button>
+    <button class="variant-tab" data-variant="premium" aria-pressed="false">PREMIUM RESET PASSWORD</button>
+  </nav>
+
+  <section class="reset-shell basic-shell" id="basic-screen" aria-label="Basic reset password form">
+    <aside class="visual basic-visual">
+      <div class="visual-copy"><h2>Secure Your Account</h2><p>Create a strong password to protect your account.</p></div>
+      <svg class="security-art basic-art" viewBox="0 0 420 330" role="img" aria-label="Illustration of secure folders and a padlock">
+        <defs>
+          <linearGradient id="bblue" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#29d7e9"/><stop offset="1" stop-color="#1786ee"/></linearGradient>
+          <linearGradient id="bpurple" x1="0" x2="1"><stop stop-color="#a9a4ff"/><stop offset="1" stop-color="#5c5af1"/></linearGradient>
+        </defs>
+        <path d="M64 231 201 143l161 86-145 88z" fill="#e9edff"/>
+        <path d="m64 231 153 86v-19L64 213z" fill="#c7d0ff"/>
+        <path d="m217 317 145-88v-19l-145 88z" fill="#b4c4ff"/>
+        <path d="m92 205 100-75 65 36-99 78z" fill="#1f86f4" opacity=".2"/>
+        <path d="M76 105 145 63q8-5 16 0l52 30-70 44-67-26z" fill="#ff9e23"/>
+        <path d="M76 105v111l67 39V144z" fill="#ffb52d"/>
+        <path d="m143 144 70-51v110l-70 52z" fill="#19b9db"/>
+        <path d="m143 144 70-51-55-31-70 43z" fill="#23d0e3"/>
+        <path d="m228 87 72-41q10-5 19 1l43 25-82 48z" fill="#63b9ff"/>
+        <path d="M280 120 362 72v142l-82 50z" fill="#238fe9"/>
+        <path d="m280 120-52-31v141l52 34z" fill="#4ba9ff"/>
+        <path d="m280 120 82-48-43-25-91 52z" fill="#9ad9ff"/>
+        <path d="M189 186q0-34 22-45 24-12 38 5l-12 10q-12-12-24-2-12 8-12 30v24h-12z" fill="#13c7d7"/>
+        <rect x="185" y="194" width="54" height="48" rx="8" fill="#f4f6ff"/>
+        <rect x="196" y="207" width="32" height="35" rx="5" fill="#8797db"/>
+        <path d="M205 215a7 7 0 1 1 14 0v7h-14z" fill="#fff"/>
+        <circle cx="212" cy="224" r="3" fill="#5867ba"/>
+        <path d="M110 255v-38m-9 38v-25m18 25v-30m174 35v-44m-9 44v-31m18 31v-39" stroke="#34d8d2" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="263" cy="52" r="13" fill="#ffb12e"/><path d="m263 44 5 8-5 8-5-8z" fill="#fff"/>
+        <circle cx="375" cy="162" r="12" fill="#22c9d7"/><path d="m370 162 4 4 7-9" fill="none" stroke="#fff" stroke-width="3"/>
+        <circle cx="50" cy="175" r="10" fill="#29d5e4"/><path d="m46 175 3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="245" cy="255" r="7" fill="#ffc43a"/>
+      </svg>
+    </aside>
+    <div class="form-panel basic-panel">
+      <form id="basic-form" novalidate>
+        <div class="form-heading"><h2>Create New Password</h2><p>Choose a strong password for your account.</p></div>
+        <div class="field">
+          <label for="basic-password">New Password</label>
+          <div class="input-wrap"><input id="basic-password" type="password" autocomplete="new-password" placeholder="Enter new password"><button type="button" class="eye" data-toggle="basic-password" aria-label="Show password">◉</button></div>
+          <div class="strength-row"><div class="strength-track"><span id="basic-strength"></span></div><small id="basic-strength-label">Strength</small></div>
+          <ul class="basic-rules" id="basic-rules">
+            <li data-rule="length">At least 8 characters</li><li data-rule="upper">One uppercase letter</li><li data-rule="lower">One lowercase letter</li><li data-rule="number">One number</li><li data-rule="special">One special character</li>
+          </ul>
+        </div>
+        <div class="field confirm-field">
+          <label for="basic-confirm">Confirm Password</label>
+          <div class="input-wrap"><input id="basic-confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password"><button type="button" class="eye" data-toggle="basic-confirm" aria-label="Show password">◉</button></div>
+          <p class="field-error" id="basic-error"></p>
+        </div>
+        <button class="submit-btn" type="submit">Reset Password</button>
+        <div class="form-success" id="basic-success" hidden><span>✓</span><b>Password reset successfully!</b></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="reset-shell premium-shell" id="premium-screen" aria-label="Premium reset password form" hidden>
+    <aside class="visual premium-visual">
+      <div class="visual-copy"><h2>Secure Your Account</h2><p>Create a strong password to protect your account.</p></div>
+      <div class="premium-illustration">
+        <div class="person person-one"><div class="hair"></div><div class="face"></div><div class="body"></div></div>
+        <div class="person person-two"><div class="hair"></div><div class="face"></div><div class="body"></div></div>
+        <div class="phone-art"><div class="phone-speaker"></div><div class="phone-lock">♙</div><b>Reset<br>Password</b><small>Enter your new password<br>below to reset your account</small><div class="mini-input">♙ New Password</div><div class="mini-input">♙ Confirm Password</div><div class="mini-button">Reset Password →</div><small>← Back to Login</small></div>
+        <span class="float-lock">♙</span><span class="float-shield">✓</span><span class="float-stars">✦</span>
+      </div>
+    </aside>
+    <div class="form-panel premium-panel">
+      <form id="premium-form" novalidate>
+        <div class="form-heading"><h2>Create New Password</h2><p>Choose a strong password for your account.</p></div>
+        <div class="premium-field">
+          <label class="floating-label" for="premium-password">New Password</label>
+          <div class="input-wrap"><input id="premium-password" type="password" autocomplete="new-password" placeholder=" "><button type="button" class="eye" data-toggle="premium-password" aria-label="Show password">◉</button></div>
+        </div>
+        <div class="meter"><div class="meter-bars"><i></i><i></i><i></i><i></i></div><span id="premium-strength-label">Strength</span></div>
+        <ul class="premium-rules" id="premium-rules">
+          <li data-rule="length">8+ characters</li><li data-rule="upper">Uppercase letter</li><li data-rule="number">Number</li><li data-rule="special">Symbol</li>
+        </ul>
+        <div class="premium-field confirm-premium">
+          <label class="floating-label" for="premium-confirm">Confirm Password</label>
+          <div class="input-wrap"><input id="premium-confirm" type="password" autocomplete="new-password" placeholder=" "><button type="button" class="eye" data-toggle="premium-confirm" aria-label="Show password">◉</button></div>
+        </div>
+        <p class="field-error premium-error" id="premium-error"></p>
+        <button class="submit-btn premium-submit" type="submit">Reset Password</button>
+        <div class="form-success premium-success" id="premium-success" hidden><span>✓</span><b>Password reset successfully!</b></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="code-heading"><h2 id="code-title">BASIC CODE</h2><p>HTML | CSS | JavaScript</p></section>
+  <section class="code-preview" aria-label="Code examples">
+    <div class="code-window"><div class="window-head"><i></i><i></i><i></i><span>HTML</span></div><pre><code>&lt;form id="reset-form" novalidate&gt;
+  &lt;label for="new-password"&gt;
+    New Password
+  &lt;/label&gt;
+  &lt;div class="input-wrap"&gt;
+    &lt;input id="new-password"
+      type="password"
+      autocomplete="new-password"&gt;
+    &lt;button type="button"
+      class="eye"&gt;◉&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="strength-bar"&gt;
+    &lt;span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;ul class="requirements"&gt;
+    &lt;li&gt;At least 8 characters&lt;/li&gt;
+    &lt;li&gt;One uppercase letter&lt;/li&gt;
+    &lt;li&gt;One lowercase letter&lt;/li&gt;
+    &lt;li&gt;One number&lt;/li&gt;
+    &lt;li&gt;One special character&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type="submit"&gt;
+    Reset Password
+  &lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+    <div class="code-window"><div class="window-head"><i></i><i></i><i></i><span>CSS</span></div><pre><code>.screen { animation: fade .25s ease; }
+.input-wrap input {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.strength-bar {
+  height: 4px;
+  background: var(--border);
+}
+.strength-bar span {
+  display: block;
+  transition: all .2s ease;
+}
+.requirements {
+  background: var(--light-blue);
+  border-radius: var(--radius);
+}
+.requirements li::before {
+  content: "●";
+  color: var(--ok);
+}
+.requirements li.met {
+  color: var(--ok);
+}</code></pre></div>
+    <div class="code-window code-js"><div class="window-head"><i></i><i></i><i></i><span>JavaScript</span></div><pre><code>const tests = {
+  length: value =&gt; value.length &gt;= 8,
+  upper: value =&gt; /[A-Z]/.test(value),
+  lower: value =&gt; /[a-z]/.test(value),
+  number: value =&gt; /[0-9]/.test(value),
+  special: value =&gt; /[^A-Za-z0-9]/.test(value)
+};
+
+function validatePassword(value) {
+  return Object.fromEntries(
+    Object.entries(tests).map(([key, test]) =&gt;
+      [key, test(value)]
+    )
+  );
+}</code></pre></div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION <span>✦</span><p>FINAL EPISODE · COMPLETE AUTHENTICATION UI UPGRADE</p></footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
